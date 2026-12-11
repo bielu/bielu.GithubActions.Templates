@@ -56,7 +56,9 @@ on:
           "artifact-name=assets-dir" pair per line, where artifact-name is an artifact of this run holding
           an `npm pack` tarball and assets-dir is the npm package folder, relative to the repository root.
           Each tarball's dist/ is extracted into assets-dir/dist and touched, so MSBuild finds the bundle
-          newer than its sources and skips the npm build. Empty (the default) changes nothing.
+          newer than its sources and skips the npm build. Its package.json replaces assets-dir/package.json,
+          so a build that reads the version there sees the one the npm job stamped (a beta's prerelease
+          version, say) rather than the committed one. Empty (the default) changes nothing.
         required: false
         type: string
         default: ''
